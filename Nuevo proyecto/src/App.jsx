@@ -1,5 +1,6 @@
 import './App.css'
-import { use, useEffect, useState } from 'react'
+import {  useEffect, useState } from 'react'
+import './Products.css';
 
 function App() {
   const [products, setProducts] = useState()
@@ -14,16 +15,21 @@ function App() {
   }
 
   return (
-    <>
+   <>
+  <div className="products-container">
       <h1>PRODUCTS</h1>
-      {products?.map((product) => (
-        <div key={product.id}>
-          <h2>{product.name}</h2>
-          <p>{product.description}</p>
-          <span>{product.price}</span>
-        </div>
-      ))}
-    </>
+      <div className="product-grid">
+        {products?.map((product) => (
+          <div key={product.id} className="product-card">
+            <h2>{product.name}</h2>
+            <p>{product.description}</p>
+            <span>${product.price}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+</>
+
   )
 }
 
